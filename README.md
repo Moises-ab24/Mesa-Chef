@@ -1,6 +1,8 @@
 # 🍽️ La Mesa del Chef
 > Menú digital con panel de administración en tiempo real
 
+Ya disponible en (https://mesa-chef.pages.dev/menu)
+
 ## 📖 ¿Qué es?
 
 **La Mesa del Chef** es una aplicación web para gestionar y visualizar el menú de un restaurante. Tiene tres vistas principales:
