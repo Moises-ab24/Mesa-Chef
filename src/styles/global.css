@@ -1,0 +1,105 @@
+/* ══════════════════════════════════════════
+   LA MESA DEL CHEF — Design System
+   ══════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Palette — café oscuro + terracota + verde culantro */
+  --ink:         #412914;
+  --ink-65:      rgba(42,27,14,0.65);
+  --ink-40:      rgba(42,27,14,0.4);
+  --ink-12:      rgba(42,27,14,0.12);
+  --paper:       #FAF4EA;
+  --paper-warm:  #F2E6D4;
+  --surface:     #FFFDF9;
+  --rust:        #B8511F;
+  --rust-dk:     #8E3D17;
+  --rust-lt:     #FBE9DC;
+  --rust-glow:   rgba(184,81,31,0.16);
+  --culantro:    #2F6B45;
+  --culantro-lt: #E2F0E6;
+  --danger:      #AC3326;
+  --border:      #E4D4BD;
+  --border-soft: #EEE3CE;
+
+  /* Dark surfaces — header, login, footer-of-sections */
+  --night:       #1B1108;
+  --night-2:     #241608;
+  --night-3:     #2F1E0D;
+  --night-line:  rgba(250,244,234,0.1);
+  --night-text:  #FAF4EA;
+  --night-text-65: rgba(250,244,234,0.65);
+  --night-text-40: rgba(250,244,234,0.4);
+  --hero-fade:   #F2E6D4;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;
+  --s6:24px;--s8:32px;--s10:40px;--s12:48px;--s16:64px;
+
+  /* Radius */
+  --r-sm:6px;--r:10px;--r-lg:16px;--r-xl:22px;
+
+  /* Shadows — multi-layer, alta gama */
+  --sh-sm: 0 1px 2px rgba(42,27,14,0.06), 0 1px 4px rgba(42,27,14,0.05);
+  --sh:    0 2px 6px rgba(42,27,14,0.06), 0 8px 20px rgba(42,27,14,0.09);
+  --sh-lg: 0 4px 14px rgba(42,27,14,0.08), 0 20px 48px rgba(42,27,14,0.14);
+  --sh-rust: 0 2px 8px rgba(184,81,31,0.18), 0 10px 28px rgba(184,81,31,0.22);
+
+  /* Z-index scale */
+  --z-drop:100;--z-sticky:200;--z-backdrop:300;--z-modal:400;--z-toast:500;
+
+  /* Easing */
+  --ease: cubic-bezier(0.16,1,0.3,1);
+  --ease-soft: cubic-bezier(0.25,1,0.5,1);
+  --ease-in: cubic-bezier(0.4,0,1,1);
+}
+
+*,*::before,*::after {
+  box-sizing:border-box; margin:0; padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html {
+  font-size:16px; scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+}
+
+body {
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--ink);
+  min-height:100vh;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior:none;
+}
+
+img { display:block; max-width:100%; }
+button { font-family:var(--font-body); cursor:pointer; border:none; background:none; }
+input,select,textarea { font-family:var(--font-body); font-size:1rem; }
+a { color:inherit; text-decoration:none; }
+#root { min-height:100vh; display:flex; flex-direction:column; }
+
+:focus-visible {
+  outline: 2.5px solid var(--rust);
+  outline-offset: 2px;
+}
+
+/* ── Shared Keyframes ────────────────────────── */
+@keyframes fadeUp   { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn   { from{opacity:0} to{opacity:1} }
+@keyframes scaleIn  { from{opacity:0;transform:scale(0.94)} to{opacity:1;transform:scale(1)} }
+@keyframes spinAnim { to{transform:rotate(360deg)} }
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:0.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:0.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}

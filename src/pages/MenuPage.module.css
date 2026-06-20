@@ -1,0 +1,285 @@
+/* ══ PAGE SHELL — café oscuro con gradientes en toda la página ══ */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background:
+    radial-gradient(ellipse 55% 40% at 6% 4%, rgba(184, 81, 31, 0.16) 0%, transparent 60%),
+    radial-gradient(ellipse 45% 50% at 96% 30%, rgba(184, 81, 31, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 45% at 12% 96%, rgba(184, 81, 31, 0.16) 0%, transparent 58%),
+    radial-gradient(ellipse 40% 40% at 92% 100%, rgba(184, 81, 31, 0.16) 0%, transparent 55%),
+    var(--night);
+}
+
+.main {
+  flex: 1;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 var(--s6) var(--s16);
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══ HERO — dark, textured, full-bleed ════════ */
+.heroWrap {
+  position: relative;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 70% at 12% 0%, rgba(184, 81, 31, 0.32) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 60% at 95% 100%, rgba(184, 81, 31, 0.32) 0%, transparent 55%),
+    var(--night);
+  overflow: hidden;
+}
+
+.heroWrap::before {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 640px;
+  height: 520px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 50% at 50% 30%, rgba(184, 81, 31, 0.32) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.heroWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, var(--night) 100%);
+  pointer-events: none;
+}
+
+.hero {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 96px var(--s6) 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heroArcWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heroArc {
+  position: absolute;
+  top: 38px;
+  left: 50%;
+  width: min(640px, 92%);
+  aspect-ratio: 2/1;
+  transform: translateX(-50%);
+  border: 1.5px solid #E07A3F;
+  border-bottom: none;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rust-lt);
+  margin-bottom: 14px;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  letter-spacing: -0.015em;
+  color: var(--paper);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.heroTitle span {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(100deg, #E07A3F 10%, #B8511F 60%, #E07A3F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroSub {
+  font-size: 1.06rem;
+  font-style: italic;
+  color: rgba(255, 245, 229, 0.66);
+  margin-top: 16px;
+  max-width: 46ch;
+}
+
+.heroDeco {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.decoLine {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rust));
+  border-radius: 2px;
+}
+
+.decoLine:last-child {
+  background: linear-gradient(90deg, var(--rust), transparent);
+}
+
+.decoStar {
+  color: var(--rust);
+  font-size: 1.15rem;
+  filter: drop-shadow(0 0 8px rgba(184, 81, 31, 0.6));
+}
+
+/* ══ ACTIVE CHIPS ═════════════════════════════ */
+.chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 32px 0 32px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  background: var(--night-2);
+  border: 1.5px solid var(--night-line);
+  color: var(--night-text);
+  cursor: pointer;
+  transition: border-color 160ms, transform 120ms;
+}
+
+.chip:hover {
+  border-color: var(--rust);
+  transform: scale(0.97);
+}
+
+.chipDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.chipX {
+  font-size: 1rem;
+  color: var(--night-text-40);
+  margin-left: 1px;
+}
+
+/* ══ CATEGORY SECTIONS ════════════════════════ */
+.section {
+  margin-bottom: 64px;
+}
+
+.main>.section:first-of-type {
+  margin-top: 56px;
+}
+
+.catRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.catDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 22%, transparent);
+}
+
+.catName {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--night-text);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.catLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(250, 244, 234, 0.28), transparent);
+}
+
+/* ══ GRID ═════════════════════════════════════ */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+  gap: 22px;
+}
+
+/* ══ STATES ═══════════════════════════════════ */
+.loading,
+.empty {
+  padding: 100px var(--s4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--night-text-65);
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 2.5px solid var(--night-line);
+  border-top-color: var(--rust);
+  border-radius: 50%;
+  animation: spinAnim 700ms linear infinite;
+}
+
+/* ══ RESPONSIVE ═══════════════════════════════ */
+@media (max-width:640px) {
+  .main {
+    padding: 0 var(--s4) var(--s12);
+  }
+
+  .hero {
+    padding: 64px var(--s4) 40px;
+  }
+
+  .heroDeco {
+    margin-top: 24px;
+  }
+
+  .main>.section:first-of-type {
+    margin-top: 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+@media (max-width:380px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

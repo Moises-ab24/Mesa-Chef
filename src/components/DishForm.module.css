@@ -1,0 +1,113 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--r-lg);
+  padding: var(--s6);
+  box-shadow: var(--sh-sm);
+  margin-bottom: var(--s8);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: var(--s5);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fullCol { grid-column: 1 / -1; }
+
+.label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-65);
+}
+
+.input,
+.textarea,
+.select {
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background: var(--paper);
+  outline: none;
+  width: 100%;
+  transition: border-color 160ms, box-shadow 160ms, background 160ms;
+}
+.input::placeholder, .textarea::placeholder { color: var(--ink-40); }
+.input:focus, .textarea:focus, .select:focus {
+  border-color: var(--rust);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--rust-glow);
+}
+
+.select { color-scheme: light; cursor: pointer; }
+.select option { background: var(--surface); color: var(--ink); }
+
+.inputError { border-color: var(--danger) !important; }
+
+.textarea { resize: vertical; min-height: 76px; }
+
+.error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  background: rgba(172,51,38,0.08);
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s6);
+}
+
+.btn {
+  min-height: 42px;
+  padding: 0 var(--s5);
+  border-radius: var(--r);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 160ms, opacity 160ms, transform 100ms;
+  flex-shrink: 0;
+}
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btnPrimary {
+  background: var(--rust);
+  color: #fff;
+  box-shadow: var(--sh-rust);
+  flex: 1;
+}
+.btnPrimary:hover:not(:disabled) { background: var(--rust-dk); }
+
+.btnSecondary {
+  background: transparent;
+  color: var(--ink-65);
+  border: 1.5px solid var(--border);
+}
+.btnSecondary:hover:not(:disabled) { border-color: var(--ink-40); color: var(--ink); }
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .card { padding: var(--s5); }
+}

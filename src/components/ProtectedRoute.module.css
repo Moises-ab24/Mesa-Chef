@@ -1,0 +1,16 @@
+.loading {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--rust);
+  border-radius: 50%;
+  animation: spinAnim 700ms linear infinite;
+}
