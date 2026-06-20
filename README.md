@@ -1,5 +1,5 @@
 # 🍽️ La Mesa del Chef
-> **Menú digital con panel de administración en tiempo real
+> Menú digital con panel de administración en tiempo real
 
 ## 📖 ¿Qué es?
 
