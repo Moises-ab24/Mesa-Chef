@@ -13,6 +13,14 @@ Ya disponible en (https://mesa-chef.pages.dev/menu)
 
 Los datos se sincronizan automáticamente entre todos los dispositivos conectados gracias a Firebase Realtime Database.
 
+## 📸 Screenshots
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a49ead40-dad3-464b-9807-26ac88414e96" width="165" height="350"/>
+  <img src="https://github.com/user-attachments/assets/8ddc441a-0ae4-4eed-b25c-7063b8786d4a" width="165" height="350"/>
+  <img src="https://github.com/user-attachments/assets/bedc179f-b72e-45ea-a38b-b002b147c1ac" width="165" height="350"/>
+  <img src="https://github.com/user-attachments/assets/91e7aea1-8030-47d9-b9e3-6f19e6c046d2" width="165" height="350"/>
+</p>
+
 ## 🛠️ Stack
 
 | Capa | Tecnología |
